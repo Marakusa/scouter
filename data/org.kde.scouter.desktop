@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Scouter
+GenericName=File Manager
+Comment=Browse and manage your files
+Exec=scouter %u
+Icon=org.kde.scouter
+Terminal=false
+Categories=Qt;KDE;System;FileTools;FileManager;
+MimeType=inode/directory;
+StartupWMClass=scouter
+Keywords=files;folders;finder;explorer;
+X-DBUS-StartupType=Unique
+X-KDE-HasTempFileOption=true
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Icon=window-new
+Exec=scouter --new-window

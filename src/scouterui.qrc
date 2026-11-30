@@ -1,0 +1,9 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/kxmlgui5/scouter">
+    <file>scouterui.rc</file>
+</qresource>
+<!-- Window icon when running from the build folder (no installed icon theme entry). -->
+<qresource prefix="/icons">
+    <file alias="org.kde.scouter.png">../data/icons/256-apps-org.kde.scouter.png</file>
+</qresource>
+</RCC>
