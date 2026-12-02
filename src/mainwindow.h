@@ -178,6 +178,7 @@ private:
 
     PillButton *m_backButton = nullptr;
     PillButton *m_forwardButton = nullptr;
+    PillButton *m_upButton = nullptr;
     QActionGroup *m_viewModeGroup = nullptr;
     QActionGroup *m_sortGroup = nullptr;
     QActionGroup *m_groupGroup = nullptr;

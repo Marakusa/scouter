@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "titlebar/toolbararea.h"
 #include "view/fileitemdelegate.h"
 #include "view/viewcontainer.h"
 
@@ -229,6 +230,26 @@ private Q_SLOTS:
                      "rename editor opened after a double click");
         }
         c->setUrl(dir);
+    }
+
+    // The toolbar's Up button (right of Back/Forward) opens the enclosing folder.
+    void upButton()
+    {
+        ViewContainer *c = m_window->activeContainer();
+        const QUrl dir = QUrl::fromLocalFile(m_dir.path());
+        c->setUrl(QUrl::fromLocalFile(m_dir.filePath(QStringLiteral("sub"))));
+        QTRY_VERIFY(c->url().path().endsWith(QLatin1String("/sub")));
+        PillButton *up = nullptr;
+        const auto buttons = m_window->findChildren<PillButton *>();
+        for (PillButton *b : buttons) {
+            if (b->action() == action("go_up")) {
+                up = b;
+            }
+        }
+        QVERIFY(up);
+        QTRY_VERIFY(up->isEnabled());
+        QTest::mouseClick(up, Qt::LeftButton);
+        QTRY_VERIFY(c->url().matches(dir, QUrl::StripTrailingSlash));
     }
 };
 

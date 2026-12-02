@@ -19,6 +19,7 @@ class PillButton : public QAbstractButton
 public:
     explicit PillButton(QWidget *parent = nullptr);
     void setAction(QAction *action);
+    QAction *action() const { return m_action; }
     void setPopupMenu(QMenu *menu);
     void setIconName(const QString &name);
     void setSegmented(bool on) { m_segmented = on; }

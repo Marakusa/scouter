@@ -770,7 +770,11 @@ void MainWindow::setupToolbar()
     m_forwardButton = new PillButton;
     m_forwardButton->setAction(ac->action(QStringLiteral("go_forward")));
     m_forwardButton->setIconName(QStringLiteral("go-next-symbolic"));
-    QWidget *nav = m_toolbar->addPill({m_backButton, m_forwardButton});
+    // Up to the enclosing folder (Alt+Up), right of Back/Forward in the same pill.
+    m_upButton = new PillButton;
+    m_upButton->setAction(ac->action(QStringLiteral("go_up")));
+    m_upButton->setIconName(QStringLiteral("go-up-symbolic"));
+    QWidget *nav = m_toolbar->addPill({m_backButton, m_forwardButton, m_upButton});
     // Navigation pill goes before the title.
     auto *rowLayout = qobject_cast<QHBoxLayout *>(nav->parentWidget()->layout());
     rowLayout->insertWidget(1, nav);
