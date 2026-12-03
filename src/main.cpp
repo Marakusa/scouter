@@ -32,10 +32,13 @@ struct Cli {
     QCommandLineOption newWindow{QStringLiteral("new-window"), i18n("Scouter will explicitly open in a new window.")};
     QCommandLineOption admin{{QStringLiteral("sudo"), QStringLiteral("admin")}, i18n("Set up Scouter for administrative tasks.")};
     QCommandLineOption daemon{QStringLiteral("daemon"), i18n("Start Scouter in the background, serving the org.freedesktop.FileManager1 D-Bus interface.")};
+    QCommandLineOption setDefault{QStringLiteral("set-default-file-manager"), i18n("Make Scouter the default file manager, then exit.")};
+    QCommandLineOption unsetDefault{QStringLiteral("unset-default-file-manager"),
+                                    i18n("Stop using Scouter as the default file manager (restores the previous one), then exit.")};
 
     void addTo(QCommandLineParser &p) const
     {
-        p.addOptions({select, split, newWindow, admin, daemon});
+        p.addOptions({select, split, newWindow, admin, daemon, setDefault, unsetDefault});
         p.addPositionalArgument(QStringLiteral("urls"), i18n("Folders or files to open"), QStringLiteral("[urls…]"));
     }
 };
@@ -106,6 +109,17 @@ int main(int argc, char **argv)
     cli.addTo(parser);
     parser.process(app);
     about.processCommandLine(&parser);
+
+    // One-shot switches for scripts (installers): handled here, before KDBusService,
+    // so they are never forwarded to a running Scouter.
+    if (parser.isSet(cli.setDefault) || parser.isSet(cli.unsetDefault)) {
+        QString message;
+        const bool ok = parser.isSet(cli.setDefault) ? DefaultFileManager::enable(&message) : DefaultFileManager::disable(&message);
+        if (!message.isEmpty()) {
+            std::fprintf(stderr, "scouter: %s\n", qPrintable(message));
+        }
+        return ok ? EXIT_SUCCESS : EXIT_FAILURE;
+    }
 
     // A second `scouter …` hands its arguments to this process and exits.
     KDBusService service(KDBusService::Unique);
